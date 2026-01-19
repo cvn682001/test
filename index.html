@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RU-BERS 住宅能效輔導士線上模擬考核平台</title>
+    <meta name="description" content="內政部建築研究所 RU-BERS 住宅能效輔導士認證模擬測驗系統">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🏠</span>
+                <h1>RU-BERS 住宅能效輔導士</h1>
+            </div>
+            <p class="subtitle">線上模擬考核平台</p>
+        </header>
+
+        <!-- Registration Form -->
+        <section id="registration-section" class="card registration-card">
+            <div class="card-header">
+                <h2>📝 填寫個人資料</h2>
+                <p>請先填寫以下資料，完成後即可開始模擬測驗</p>
+            </div>
+            <form id="registration-form">
+                <div class="form-group">
+                    <label for="name">姓名 <span class="required">*</span></label>
+                    <input type="text" id="name" name="name" required placeholder="請輸入您的姓名">
+                </div>
+                <div class="form-group">
+                    <label for="organization">單位 <span class="required">*</span></label>
+                    <input type="text" id="organization" name="organization" required placeholder="請輸入您的服務單位">
+                </div>
+                <div class="form-group">
+                    <label for="title">職銜 <span class="required">*</span></label>
+                    <input type="text" id="title" name="title" required placeholder="請輸入您的職銜">
+                </div>
+                <div class="form-group">
+                    <label for="phone">聯絡電話 <span class="required">*</span></label>
+                    <input type="tel" id="phone" name="phone" required placeholder="例：0912-345-678">
+                </div>
+                <div class="form-group">
+                    <label for="email">電子郵件 <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required placeholder="example@email.com">
+                </div>
+                <button type="submit" class="btn btn-primary btn-large">
+                    <span>開始測驗</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Exam Section -->
+        <section id="exam-section" class="hidden">
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span id="progress-text">作答進度：0 / 50</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- User Info Display -->
+            <div class="user-info-bar">
+                <span id="user-display-name"></span>
+                <span class="separator">|</span>
+                <span id="user-display-org"></span>
+            </div>
+
+            <!-- True/False Questions -->
+            <div class="card exam-card">
+                <div class="card-header">
+                    <h2>📋 第一部分：是非題</h2>
+                    <p>共 20 題，每題 2 分</p>
+                </div>
+                <div id="tf-questions" class="questions-container">
+                    <!-- Questions will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Multiple Choice Questions -->
+            <div class="card exam-card">
+                <div class="card-header">
+                    <h2>📋 第二部分：選擇題</h2>
+                    <p>共 30 題，每題 2 分</p>
+                </div>
+                <div id="mc-questions" class="questions-container">
+                    <!-- Questions will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="submit-container">
+                <button id="submit-exam" class="btn btn-primary btn-large" disabled>
+                    <span>送出答案</span>
+                    <span class="btn-icon">✓</span>
+                </button>
+                <p class="submit-hint">請完成所有題目後再送出</p>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="hidden">
+            <div class="card results-card">
+                <div class="results-header">
+                    <h2>🎉 測驗完成</h2>
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <span id="final-score">0</span>
+                            <span class="score-label">分</span>
+                        </div>
+                    </div>
+                    <div class="score-details">
+                        <div class="score-item">
+                            <span class="score-value" id="tf-correct">0</span>
+                            <span class="score-text">/ 20 是非題</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-value" id="mc-correct">0</span>
+                            <span class="score-text">/ 30 選擇題</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Answer Review -->
+            <div class="card review-card">
+                <div class="card-header">
+                    <h2>📖 答案對照</h2>
+                </div>
+
+                <h3 class="section-title">是非題</h3>
+                <div id="tf-review" class="review-container">
+                    <!-- Review items will be loaded here -->
+                </div>
+
+                <h3 class="section-title">選擇題</h3>
+                <div id="mc-review" class="review-container">
+                    <!-- Review items will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="action-container">
+                <button id="download-pdf" class="btn btn-secondary btn-large">
+                    <span>📄 下載考卷 PDF</span>
+                </button>
+                <button id="retake-exam" class="btn btn-outline btn-large">
+                    <span>🔄 重新測驗</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Custom Confirm Modal -->
+        <div id="confirm-modal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <span class="modal-icon">⚠️</span>
+                    <h3>尚有題目未作答</h3>
+                </div>
+                <div id="modal-message" class="modal-message">
+                    <!-- Message will be inserted here -->
+                </div>
+                <div class="modal-actions">
+                    <button id="modal-cancel" class="btn btn-outline-dark">返回繼續作答</button>
+                    <button id="modal-confirm" class="btn btn-primary">確定送出</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay hidden">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <p>題目載入中...</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 RU-BERS 住宅能效輔導士線上模擬考核平台</p>
+            <p class="footer-note">題庫來源：內政部建築研究所</p>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
